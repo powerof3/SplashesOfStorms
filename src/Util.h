@@ -85,6 +85,9 @@ namespace RayCast
 		pickData.rayInput.from = rayStart * havokWorldScale;
 		pickData.rayInput.to = rayEnd * havokWorldScale;
 		pickData.rayInput.enableShapeCollectionFilter = false;
+		// RfaD fix: restore the system group from 1.3.1. Without it the ray hits trigger boxes and
+		// invisible markers, and splashes spawn in mid-air above them.
+		pickData.rayInput.filterInfo.SetSystemGroup(RE::bhkCollisionFilter::GetSingleton()->GetNewSystemGroup());
 		pickData.rayInput.filterInfo.SetCollisionLayer(RE::COL_LAYER::kLOS);
 
 		if (bhkWorld->PickObject(pickData); pickData.rayOutput.HasHit()) {
